@@ -1,0 +1,7 @@
+build_docx.js
+build_docx.py
+01_research_notes.md
+*.pyc
+__pycache__/
+.DS_Store
+Thumbs.db

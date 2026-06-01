@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《臺灣漫遊錄》七日導演式行程</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --paper: #f5ede0;
+    --paper-deep: #ebe0cc;
+    --forest: #2a4a3a;
+    --copper: #b85c38;
+    --vermilion: #c63b34;
+    --gold: #b88a3e;
+    --gray: #6b6b6b;
+    --shadow: rgba(26,26,26,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans TC', 'Shippori Mincho', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.85;
+    font-size: 16px;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(184,138,62,0.04) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(42,74,58,0.04) 0%, transparent 50%);
+  }
+
+  /* ========== Hero ========== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    position: relative;
+    background:
+      linear-gradient(135deg, rgba(42,74,58,0.92), rgba(26,26,26,0.85)),
+      repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.02) 2px, rgba(255,255,255,0.02) 4px);
+    color: var(--paper);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: "漫遊錄";
+    position: absolute;
+    font-family: 'Shippori Mincho', serif;
+    font-size: 32rem;
+    color: rgba(184,138,62,0.05);
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    writing-mode: vertical-rl;
+    top: 50%;
+    left: 5%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    line-height: 0.9;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.6em;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(2.5rem, 6vw, 5.5rem);
+    font-weight: 900;
+    letter-spacing: 0.15em;
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero h1 .ruby {
+    display: block;
+    font-size: 0.4em;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+
+  .hero-sub {
+    font-family: 'Shippori Mincho', serif;
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+    letter-spacing: 0.3em;
+    color: var(--paper-deep);
+    max-width: 700px;
+    margin-bottom: 3rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-quote {
+    font-family: 'Noto Serif TC', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--paper-deep);
+    border-left: 2px solid var(--gold);
+    padding-left: 1.5rem;
+    max-width: 600px;
+    text-align: left;
+    margin-bottom: 3rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-quote cite {
+    display: block;
+    margin-top: 0.8rem;
+    font-style: normal;
+    font-size: 0.9rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-meta-item {
+    text-align: center;
+  }
+
+  .hero-meta-item .num {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+  }
+
+  .hero-meta-item .label {
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+    color: var(--paper-deep);
+    margin-top: 0.5rem;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.8rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; transform: translate(-50%, 0); }
+    50% { opacity: 1; transform: translate(-50%, 8px); }
+  }
+
+  /* ========== Navigation ========== */
+  .day-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(245,237,224,0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--paper-deep);
+    padding: 1rem 0;
+    box-shadow: 0 2px 20px var(--shadow);
+  }
+
+  .day-nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .day-nav-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.4em;
+    color: var(--forest);
+    font-weight: 700;
+  }
+
+  .day-nav-links {
+    display: flex;
+    gap: 0.4rem;
+    list-style: none;
+    flex-wrap: wrap;
+  }
+
+  .day-nav-links a {
+    display: inline-block;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+    text-decoration: none;
+    color: var(--ink);
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+
+  .day-nav-links a:hover {
+    border-color: var(--copper);
+    color: var(--copper);
+  }
+
+  /* ========== Story Arc ========== */
+  .story-arc {
+    max-width: 1200px;
+    margin: 5rem auto;
+    padding: 0 2rem;
+  }
+
+  .section-eyebrow {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.5em;
+    color: var(--copper);
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--forest);
+    margin-bottom: 3rem;
+    letter-spacing: 0.1em;
+  }
+
+  .arc-chart {
+    position: relative;
+    background: white;
+    border: 1px solid var(--paper-deep);
+    padding: 3rem 2rem;
+    box-shadow: 0 4px 24px var(--shadow);
+  }
+
+  .arc-svg {
+    width: 100%;
+    height: 240px;
+  }
+
+  .arc-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .arc-day-cell {
+    text-align: center;
+    padding: 0.8rem 0.4rem;
+    border-top: 2px solid var(--paper-deep);
+  }
+
+  .arc-day-cell.peak {
+    border-top-color: var(--vermilion);
+  }
+
+  .arc-day-num {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--forest);
+  }
+
+  .arc-day-emo {
+    font-size: 0.85rem;
+    color: var(--copper);
+    margin-top: 0.3rem;
+    letter-spacing: 0.15em;
+  }
+
+  .arc-day-city {
+    font-size: 0.75rem;
+    color: var(--gray);
+    margin-top: 0.2rem;
+  }
+
+  /* ========== Day section ========== */
+  .day-section {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 6rem 2rem 2rem;
+    scroll-margin-top: 80px;
+  }
+
+  .day-header {
+    display: flex;
+    align-items: flex-end;
+    gap: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 3rem;
+  }
+
+  .day-number {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 8rem;
+    font-weight: 900;
+    line-height: 0.85;
+    color: var(--forest);
+    letter-spacing: -0.05em;
+  }
+
+  .day-header-meta {
+    flex: 1;
+    padding-bottom: 1rem;
+  }
+
+  .day-act {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.4em;
+    color: var(--copper);
+    margin-bottom: 0.5rem;
+  }
+
+  .day-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.1em;
+  }
+
+  .day-route {
+    font-size: 1rem;
+    color: var(--gray);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.4rem;
+  }
+
+  .day-emotion {
+    font-size: 1.05rem;
+    color: var(--forest);
+    font-style: italic;
+  }
+
+  .day-chapters {
+    background: var(--paper-deep);
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 2.5rem;
+    border-left: 4px solid var(--copper);
+    font-size: 0.95rem;
+  }
+
+  .day-chapters strong {
+    color: var(--copper);
+    letter-spacing: 0.1em;
+  }
+
+  .director-note {
+    background: white;
+    border: 1px solid var(--paper-deep);
+    border-left: 4px solid var(--forest);
+    padding: 1.8rem 2rem;
+    margin-bottom: 2.5rem;
+    box-shadow: 0 2px 12px var(--shadow);
+  }
+
+  .director-note-label {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.5em;
+    color: var(--forest);
+    margin-bottom: 0.8rem;
+    font-weight: 700;
+  }
+
+  .director-note-body {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.05rem;
+    color: var(--ink);
+    line-height: 1.9;
+  }
+
+  .schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2.5rem;
+    background: white;
+    box-shadow: 0 2px 12px var(--shadow);
+  }
+
+  .schedule-table thead {
+    background: var(--forest);
+    color: var(--paper);
+  }
+
+  .schedule-table th {
+    padding: 1rem 1.2rem;
+    text-align: left;
+    font-size: 0.9rem;
+    letter-spacing: 0.2em;
+    font-weight: 500;
+  }
+
+  .schedule-table td {
+    padding: 1rem 1.2rem;
+    border-bottom: 1px solid var(--paper-deep);
+    vertical-align: top;
+    font-size: 0.95rem;
+  }
+
+  .schedule-table tbody tr:hover {
+    background: var(--paper);
+  }
+
+  .schedule-table td.time {
+    font-family: 'Shippori Mincho', serif;
+    color: var(--copper);
+    font-weight: 700;
+    white-space: nowrap;
+    width: 15%;
+  }
+
+  .schedule-table td.place {
+    font-weight: 700;
+    color: var(--forest);
+    width: 25%;
+  }
+
+  .schedule-table tr.highlight td.place {
+    color: var(--vermilion);
+  }
+
+  .schedule-table tr.highlight {
+    background: linear-gradient(90deg, rgba(198,59,52,0.06), transparent);
+  }
+
+  .chapter-tag {
+    display: inline-block;
+    background: var(--vermilion);
+    color: var(--paper);
+    font-size: 0.75rem;
+    padding: 0.15rem 0.6rem;
+    margin-right: 0.5rem;
+    letter-spacing: 0.15em;
+    font-weight: 700;
+  }
+
+  .quote-card {
+    background: linear-gradient(135deg, var(--forest), #1d3528);
+    color: var(--paper);
+    padding: 3rem 2.5rem;
+    margin: 2.5rem 0;
+    position: relative;
+    box-shadow: 0 8px 32px rgba(42,74,58,0.3);
+  }
+
+  .quote-card::before {
+    content: "「";
+    position: absolute;
+    top: 1rem;
+    left: 1.5rem;
+    font-family: 'Shippori Mincho', serif;
+    font-size: 6rem;
+    color: var(--gold);
+    line-height: 1;
+    opacity: 0.5;
+  }
+
+  .quote-card-label {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .quote-card-body {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.2rem;
+    line-height: 2;
+    color: var(--paper);
+    font-style: italic;
+    white-space: pre-line;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ========== Appendix ========== */
+  .appendix {
+    max-width: 1200px;
+    margin: 6rem auto 4rem;
+    padding: 0 2rem;
+  }
+
+  .chapter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .chapter-card {
+    background: white;
+    padding: 1.5rem 1.2rem;
+    border-top: 3px solid var(--copper);
+    box-shadow: 0 2px 12px var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .chapter-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px var(--shadow);
+  }
+
+  .chapter-card.dropped {
+    opacity: 0.5;
+    border-top-color: var(--gray);
+    border-top-style: dashed;
+  }
+
+  .chapter-num {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.85rem;
+    color: var(--copper);
+    letter-spacing: 0.3em;
+  }
+
+  .chapter-food {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--forest);
+    margin: 0.5rem 0;
+  }
+
+  .chapter-meta {
+    font-size: 0.85rem;
+    color: var(--gray);
+    margin-bottom: 0.5rem;
+  }
+
+  .chapter-fn {
+    font-size: 0.9rem;
+    color: var(--ink);
+    line-height: 1.6;
+    margin-top: 0.6rem;
+    padding-top: 0.6rem;
+    border-top: 1px dashed var(--paper-deep);
+  }
+
+  .tips {
+    background: white;
+    padding: 2.5rem;
+    box-shadow: 0 4px 24px var(--shadow);
+    border-top: 4px solid var(--gold);
+  }
+
+  .tips h3 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.5rem;
+    color: var(--forest);
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.1em;
+  }
+
+  .tips ol {
+    list-style: none;
+    counter-reset: tip-counter;
+  }
+
+  .tips li {
+    counter-increment: tip-counter;
+    padding-left: 3rem;
+    position: relative;
+    margin-bottom: 1.2rem;
+    font-size: 1.02rem;
+    line-height: 1.8;
+  }
+
+  .tips li::before {
+    content: counter(tip-counter, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.8rem;
+    color: var(--copper);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  /* ========== Footer ========== */
+  footer {
+    background: var(--ink);
+    color: var(--paper-deep);
+    padding: 4rem 2rem 2rem;
+    text-align: center;
+    margin-top: 6rem;
+  }
+
+  footer h3 {
+    font-family: 'Noto Serif TC', serif;
+    color: var(--gold);
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    letter-spacing: 0.2em;
+  }
+
+  footer p {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0 auto 1rem;
+  }
+
+  footer .sources {
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    color: var(--gray);
+    letter-spacing: 0.1em;
+  }
+
+  /* ========== Responsive ========== */
+  @media (max-width: 768px) {
+    .day-header { flex-direction: column; align-items: flex-start; gap: 0; }
+    .day-number { font-size: 5rem; }
+    .day-title { font-size: 1.5rem; }
+    .schedule-table td.time { width: auto; }
+    .schedule-table thead { display: none; }
+    .schedule-table tr { display: block; padding: 1rem 0; border-bottom: 1px solid var(--paper-deep); }
+    .schedule-table td { display: block; padding: 0.3rem 1rem; border: none; }
+    .hero::before { font-size: 18rem; }
+    .day-nav-inner { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="hero-eyebrow">A SEVEN-DAY DIRECTOR'S CUT</div>
+  <h1>
+    <span class="ruby">臺灣漫遊錄</span>
+    七日縱貫線之旅
+  </h1>
+  <div class="hero-sub">以楊双子小說為腳本　以食物為對白　以鐵道為時間軸</div>
+
+  <div class="hero-quote">
+    我們吃過的每一道菜，都是一次無聲的對話。
+    <cite>—— 青山千鶴子（虛構引言）</cite>
+  </div>
+
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <span class="num">7</span>
+      <span class="label">天</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="num">11</span>
+      <span class="label">道菜</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="num">8</span>
+      <span class="label">座城市</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="num">5</span>
+      <span class="label">幕劇</span>
+    </div>
+  </div>
+
+  <div class="scroll-hint">↓ &nbsp;序章開始</div>
+</section>
+
+<!-- ========== NAVIGATION ========== -->
+<nav class="day-nav">
+  <div class="day-nav-inner">
+    <div class="day-nav-title">縦貫線　漫遊　日程</div>
+    <ul class="day-nav-links">
+      <li><a href="#arc">敘事弧線</a></li>
+      <li><a href="#day1">D1 凝視</a></li>
+      <li><a href="#day2">D2 相遇</a></li>
+      <li><a href="#day3">D3 揭露</a></li>
+      <li><a href="#day4">D4 同行</a></li>
+      <li><a href="#day5">D5 親密</a></li>
+      <li><a href="#day6">D6 裂痕</a></li>
+      <li><a href="#day7">D7 和解</a></li>
+      <li><a href="#appendix">章節對照</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ========== STORY ARC ========== -->
+<section class="story-arc" id="arc">
+  <div class="section-eyebrow">DRAMATIC ARC</div>
+  <h2 class="section-title">七日五幕劇．情緒弧線</h2>
+
+  <div class="arc-chart">
+    <svg class="arc-svg" viewBox="0 0 700 240" preserveAspectRatio="none">
+      <!-- background grid -->
+      <line x1="0" y1="120" x2="700" y2="120" stroke="#ebe0cc" stroke-dasharray="4 4"/>
+      <!-- arc path: D1 low→D3 mid-high→D5 peak high→D6 spike→D7 medium close -->
+      <path d="M 50 180 Q 100 160 150 140 T 250 100 T 350 70 T 450 40 T 550 90 T 650 110"
+            stroke="#b85c38" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- dots -->
+      <circle cx="50" cy="180" r="6" fill="#2a4a3a"/>
+      <circle cx="150" cy="140" r="6" fill="#2a4a3a"/>
+      <circle cx="250" cy="100" r="6" fill="#2a4a3a"/>
+      <circle cx="350" cy="70" r="6" fill="#2a4a3a"/>
+      <circle cx="450" cy="40" r="8" fill="#c63b34"/>
+      <circle cx="550" cy="90" r="8" fill="#c63b34"/>
+      <circle cx="650" cy="110" r="6" fill="#b88a3e"/>
+      <!-- labels (emotions) -->
+      <text x="50" y="205" text-anchor="middle" font-family="Noto Serif TC" font-size="11" fill="#6b6b6b">凝視</text>
+      <text x="150" y="165" text-anchor="middle" font-family="Noto Serif TC" font-size="11" fill="#6b6b6b">相遇</text>
+      <text x="250" y="125" text-anchor="middle" font-family="Noto Serif TC" font-size="11" fill="#6b6b6b">揭露</text>
+      <text x="350" y="95" text-anchor="middle" font-family="Noto Serif TC" font-size="11" fill="#6b6b6b">同行</text>
+      <text x="450" y="30" text-anchor="middle" font-family="Noto Serif TC" font-size="12" fill="#c63b34" font-weight="bold">親密</text>
+      <text x="550" y="80" text-anchor="middle" font-family="Noto Serif TC" font-size="12" fill="#c63b34" font-weight="bold">裂痕</text>
+      <text x="650" y="135" text-anchor="middle" font-family="Noto Serif TC" font-size="11" fill="#b88a3e">和解</text>
+    </svg>
+
+    <div class="arc-days">
+      <div class="arc-day-cell"><div class="arc-day-num">D1</div><div class="arc-day-emo">序幕</div><div class="arc-day-city">台北·基隆·北投</div></div>
+      <div class="arc-day-cell"><div class="arc-day-num">D2</div><div class="arc-day-emo">第一幕</div><div class="arc-day-city">北上→台中</div></div>
+      <div class="arc-day-cell"><div class="arc-day-num">D3</div><div class="arc-day-emo">第二幕</div><div class="arc-day-city">台中·豐原</div></div>
+      <div class="arc-day-cell"><div class="arc-day-num">D4</div><div class="arc-day-emo">第三幕</div><div class="arc-day-city">彰化·嘉義</div></div>
+      <div class="arc-day-cell peak"><div class="arc-day-num">D5</div><div class="arc-day-emo">第四幕上</div><div class="arc-day-city">台南</div></div>
+      <div class="arc-day-cell peak"><div class="arc-day-num">D6</div><div class="arc-day-emo">第四幕下</div><div class="arc-day-city">高雄</div></div>
+      <div class="arc-day-cell"><div class="arc-day-num">D7</div><div class="arc-day-emo">終幕</div><div class="arc-day-city">回台中</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== DAY 1 ========== -->
+<section class="day-section" id="day1">
+  <div class="day-header">
+    <div class="day-number">壹</div>
+    <div class="day-header-meta">
+      <div class="day-act">PROLOGUE　序幕</div>
+      <h2 class="day-title">凝視</h2>
+      <div class="day-route">台北 → 基隆 → 北投</div>
+      <div class="day-emotion">陌生人初次踏上殖民地，眼睛裡裝滿好奇與評判</div>
+    </div>
+  </div>
+
+  <div class="day-chapters">對應章節　<strong>第 4 章〈生魚片〉</strong></div>
+
+  <div class="director-note">
+    <div class="director-note-label">DIRECTOR'S NOTE　導演手記</div>
+    <p class="director-note-body">青山千鶴子的台灣之旅，是從碼頭與港口開始的。日本作家來到帝國的南方，第一眼看到的不是稻田、不是廟宇，而是「日本人也熟悉的」港口、鐵道與生魚片。這一天我們刻意不去吃台灣味——我們先吃日本人「以為自己懂」的東西，才能理解後面六天的醒悟。</p>
+  </div>
+
+  <table class="schedule-table">
+    <thead><tr><th>時段</th><th>場景</th><th>內容</th></tr></thead>
+    <tbody>
+      <tr><td class="time">09:00</td><td class="place">台北車站．北門</td><td>從台北車站徒步至北門。清代台北城遺跡，1938 年青山搭乘鐵道進城的必經之地。</td></tr>
+      <tr><td class="time">10:30</td><td class="place">台北鐵道飯店遺址</td><td>今新光三越站前店周邊。1908–1945 年間是全台最豪華的洋式旅館，青山留宿之地。</td></tr>
+      <tr><td class="time">12:00</td><td class="place">中山堂周邊午餐</td><td>過渡餐：選一間昭和老店，吃和洋折衷套餐。</td></tr>
+      <tr><td class="time">14:30</td><td class="place">搭區間車前往基隆</td><td>約 50 分鐘車程，沿途看海岸線。</td></tr>
+      <tr class="highlight"><td class="time">15:30</td><td class="place"><span class="chapter-tag">第 4 章</span>崁仔頂魚市．廟口夜市</td><td><strong>生魚片</strong>——在港口邊吃日本人最熟悉的料理，凝視台灣。</td></tr>
+      <tr><td class="time">17:30</td><td class="place">新北投支線</td><td>搭車回台北轉乘，體驗小說中提及的北投溫泉支線。</td></tr>
+      <tr><td class="time">19:30</td><td class="place">北投溫泉博物館外散步</td><td>1913 年建成，殖民時期的公共溫泉場。</td></tr>
+      <tr><td class="time">夜宿</td><td class="place">北投老旅館</td><td>推薦：瀧乃湯（百年湯屋）或日式溫泉旅館。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="quote-card">
+    <div class="quote-card-label">TODAY'S LINE　今日金句</div>
+    <p class="quote-card-body">我以為我吃過最好的生魚片在築地。
+在基隆港邊那一盤土魠生切之後，
+我才明白：海不是只有一片，魚也不是只有一種味道。」</p>
+  </div>
+</section>
+
+<!-- ========== DAY 2 ========== -->
+<section class="day-section" id="day2">
+  <div class="day-header">
+    <div class="day-number">貳</div>
+    <div class="day-header-meta">
+      <div class="day-act">ACT I　第一幕</div>
+      <h2 class="day-title">相遇</h2>
+      <div class="day-route">北投 → 台北 → 新竹 → 台中</div>
+      <div class="day-emotion">跨越縱貫線一半的長度，故事真正的舞台緩緩升起</div>
+    </div>
+  </div>
+
+  <div class="day-chapters">對應章節　<strong>第 1 章〈瓜子〉、第 2 章〈米篩目〉</strong></div>
+
+  <div class="director-note">
+    <div class="director-note-label">DIRECTOR'S NOTE　導演手記</div>
+    <p class="director-note-body">青山千鶴子的「台灣一年」，落腳處是台中。今天我們要重現她當年那一段最關鍵的火車車程：從帝國首府台北，南下到她將寄居一年的台中。火車穿過竹苗丘陵時，吃一碗客家米篩目；抵達台中後，配著瓜子與茶，等待王千鶴的出現。</p>
+  </div>
+
+  <table class="schedule-table">
+    <thead><tr><th>時段</th><th>場景</th><th>內容</th></tr></thead>
+    <tbody>
+      <tr><td class="time">08:00</td><td class="place">北投早餐．搭車回台北</td><td>退房，往南行。</td></tr>
+      <tr><td class="time">10:00</td><td class="place">縱貫線南下</td><td>故意不搭高鐵。在車廂裡，請開始閱讀《臺灣漫遊錄》第 1 章。</td></tr>
+      <tr class="highlight"><td class="time">12:30</td><td class="place"><span class="chapter-tag">第 2 章</span>新竹．米篩目午餐</td><td><strong>米篩目</strong>——客家庶民料理代表（黃媽媽米粉米篩目／竹東中央市場）。</td></tr>
+      <tr><td class="time">14:30</td><td class="place">抵達台中</td><td>入住老市區旅店（紅點文旅、宮原眼科旁）。</td></tr>
+      <tr><td class="time">15:30</td><td class="place">台中文學館</td><td>原台中警察宿舍群。日治時期日式宿舍，氛圍最接近小說場景。</td></tr>
+      <tr><td class="time">17:00</td><td class="place">第二市場散步</td><td>認識市場地理，為明天的麻薏湯做準備。</td></tr>
+      <tr class="highlight"><td class="time">18:30</td><td class="place"><span class="chapter-tag">第 1 章</span>老茶店．瓜子</td><td><strong>瓜子</strong>——在有日治氛圍的茶店（第四信用合作社／宮原眼科夜版），點瓜子、茶、簡單小點。「相遇」的儀式。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="quote-card">
+    <div class="quote-card-label">TODAY'S LINE　今日金句</div>
+    <p class="quote-card-body">在搖晃的車廂裡剝開一顆瓜子，
+殼留在掌心，仁送入口中。
+這座島嶼，就是這樣被人吃掉一層皮、留下一個記號的。」</p>
+  </div>
+</section>
+
+<!-- ========== DAY 3 ========== -->
+<section class="day-section" id="day3">
+  <div class="day-header">
+    <div class="day-number">參</div>
+    <div class="day-header-meta">
+      <div class="day-act">ACT II　第二幕</div>
+      <h2 class="day-title">揭露</h2>
+      <div class="day-route">台中（南屯．第二市場．豐原）</div>
+      <div class="day-emotion">核心轉折日。今天你會體會到青山千鶴子最痛的那一刻——「善意」原來是傲慢</div>
+    </div>
+  </div>
+
+  <div class="day-chapters">對應章節　<strong>第 3 章〈麻薏湯〉、第 11 章〈鹹蛋糕〉</strong></div>
+
+  <div class="director-note">
+    <div class="director-note-label">DIRECTOR'S NOTE　導演手記</div>
+    <p class="director-note-body">這是整趟旅程戲劇張力最強的一天。早上的麻薏湯，是王千鶴揭露身世（妾女出身）的場合；下午的鹹蛋糕，是青山千鶴子第一次真正照見自己優越感的時刻。兩道菜放在同一天，是為了讓你親身感受小說裡那種「從好奇 → 親近 → 撞牆」的情緒層次。</p>
+  </div>
+
+  <table class="schedule-table">
+    <thead><tr><th>時段</th><th>場景</th><th>內容</th></tr></thead>
+    <tbody>
+      <tr class="highlight"><td class="time">08:30</td><td class="place"><span class="chapter-tag">第 3 章</span>台中第二市場．麻薏湯</td><td><strong>麻薏湯</strong>——夏季限定（6–9 月），搭配地瓜與魩仔魚。觀察老闆「挑揀 2 小時、客人 5 秒吃完」的手工。</td></tr>
+      <tr><td class="time">10:00</td><td class="place">南屯老街．萬和宮</td><td>麻薏的故鄉，台中最古老的聚落，瞭解黃麻產業歷史。</td></tr>
+      <tr><td class="time">12:00</td><td class="place">台中→豐原</td><td>區間車約 15 分鐘。</td></tr>
+      <tr><td class="time">12:30</td><td class="place">豐原廟東小吃街</td><td>午餐自由選擇。</td></tr>
+      <tr class="highlight"><td class="time">14:00</td><td class="place"><span class="chapter-tag">第 11 章</span>豐原雪花齋本店．鹹蛋糕</td><td><strong>鹹蛋糕</strong>——1900 年創立至今，1923 年閑院宮載仁親王來台時親嘗讚賞之店。買鹹蛋糕、綠豆椪、古早味砂糖蛋糕捲。</td></tr>
+      <tr><td class="time">15:30</td><td class="place">豐原慈濟宮</td><td>老街信仰中心。</td></tr>
+      <tr><td class="time">17:00</td><td class="place">返回台中</td><td>區間車。</td></tr>
+      <tr><td class="time">19:00</td><td class="place">安靜的晚餐</td><td>旅店附近簡單晚餐。情緒消化日——今晚不安排太多活動。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="quote-card">
+    <div class="quote-card-label">TODAY'S LINE　今日金句</div>
+    <p class="quote-card-body">她剝開鹹蛋糕，露出中間的肉臊餡。
+她說：『青山小姐，你以為這是日本人發明的點心嗎？』
+——那一刻，我才知道我什麼都不懂。」</p>
+  </div>
+</section>
+
+<!-- ========== DAY 4 ========== -->
+<section class="day-section" id="day4">
+  <div class="day-header">
+    <div class="day-number">肆</div>
+    <div class="day-header-meta">
+      <div class="day-act">ACT III　第三幕</div>
+      <h2 class="day-title">同行</h2>
+      <div class="day-route">台中 → 彰化 → 鹿港 → 嘉義</div>
+      <div class="day-emotion">兩個女人開始真正並肩同行，走入這座島的庶民日常</div>
+    </div>
+  </div>
+
+  <div class="day-chapters">對應章節　<strong>第 9 章〈菜尾湯〉</strong></div>
+
+  <div class="director-note">
+    <div class="director-note-label">DIRECTOR'S NOTE　導演手記</div>
+    <p class="director-note-body">小說中段，青山與王千鶴的關係進入最融洽的階段。她們離開台中的庇護，進入更深的本島——彰化的扇形車庫、鹿港的廟宇、嘉義的辦桌文化。今晚的菜尾湯，是一場「我們真的成為朋友了」的儀式——所有剩菜匯成一鍋，象徵共享、融合、不分彼此。</p>
+  </div>
+
+  <table class="schedule-table">
+    <thead><tr><th>時段</th><th>場景</th><th>內容</th></tr></thead>
+    <tbody>
+      <tr><td class="time">09:00</td><td class="place">台中車站．搭區間車</td><td>南下彰化。</td></tr>
+      <tr><td class="time">09:30</td><td class="place">彰化扇形車庫</td><td>1922 年建，亞洲唯一仍運作的扇形車庫。鐵道文化朝聖。</td></tr>
+      <tr><td class="time">11:00</td><td class="place">八卦山大佛</td><td>居高臨下看彰化平原。</td></tr>
+      <tr><td class="time">12:30</td><td class="place">彰化肉圓午餐</td><td>阿璋肉圓 / 北門口肉圓。</td></tr>
+      <tr><td class="time">14:00</td><td class="place">前往鹿港</td><td>包車或客運 40 分鐘。</td></tr>
+      <tr><td class="time">14:45</td><td class="place">鹿港老街．天后宮．龍山寺</td><td>清代→日治轉型的港埠。</td></tr>
+      <tr><td class="time">17:30</td><td class="place">搭車南下嘉義</td><td>高鐵接駁／台鐵。</td></tr>
+      <tr class="highlight"><td class="time">19:00</td><td class="place"><span class="chapter-tag">第 9 章</span>嘉義．菜尾湯辦桌餐廳</td><td><strong>菜尾湯</strong>——預訂有辦桌底蘊的老餐廳。重點：菜尾湯要「集所有菜的精華於一鍋」。</td></tr>
+      <tr><td class="time">夜宿</td><td class="place">嘉義老城</td><td>推薦：承億文旅 桃城茶樣子。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="quote-card">
+    <div class="quote-card-label">TODAY'S LINE　今日金句</div>
+    <p class="quote-card-body">菜尾湯沒有秘方。
+它只有一個原則——把所有人吃剩下的，重新煮成一鍋。
+我突然懂了王千鶴的家族。她也是那鍋湯。」</p>
+  </div>
+</section>
+
+<!-- ========== DAY 5 ========== -->
+<section class="day-section" id="day5">
+  <div class="day-header">
+    <div class="day-number">伍</div>
+    <div class="day-header-meta">
+      <div class="day-act">ACT IV-A　第四幕上</div>
+      <h2 class="day-title">親密</h2>
+      <div class="day-route">嘉義 → 台南</div>
+      <div class="day-emotion">最甜蜜的一日。鐵道飯店、肉臊飯、冬瓜茶——青山一生念念不忘的午後</div>
+    </div>
+  </div>
+
+  <div class="day-chapters">對應章節　<strong>第 5 章〈肉臊〉、第 6 章〈冬瓜茶〉</strong></div>
+
+  <div class="director-note">
+    <div class="director-note-label">DIRECTOR'S NOTE　導演手記</div>
+    <p class="director-note-body">小說裡，台南是青山千鶴子最快樂的回憶。台南鐵道飯店的午後，她在玻璃杯裡看著冰塊融化在冬瓜茶裡，第一次覺得「也許我可以一直留在這座島上」。今天請你慢——慢慢吃肉臊、慢慢散步、慢慢喝冬瓜茶。讓自己也擁有一個「念念不忘的午後」。</p>
+  </div>
+
+  <table class="schedule-table">
+    <thead><tr><th>時段</th><th>場景</th><th>內容</th></tr></thead>
+    <tbody>
+      <tr><td class="time">08:00</td><td class="place">嘉義．火雞肉飯早餐</td><td>噴水雞肉飯 / 劉里長雞肉飯。</td></tr>
+      <tr><td class="time">09:30</td><td class="place">搭車南下台南</td><td>約 40 分鐘。</td></tr>
+      <tr><td class="time">10:30</td><td class="place">台南文學館（原台南州廳）</td><td>1916 年森山松之助設計，殖民時期最華麗的州廳。</td></tr>
+      <tr><td class="time">11:30</td><td class="place">林百貨</td><td>1932 年開業，台南第一座電梯百貨，青山可能來過。</td></tr>
+      <tr class="highlight"><td class="time">12:30</td><td class="place"><span class="chapter-tag">第 5 章</span>肉臊飯老店</td><td><strong>肉臊</strong>——矮仔成肉燥飯／度小月中正路本店。配虱目魚湯。</td></tr>
+      <tr><td class="time">14:30</td><td class="place">神農街．孔廟商圈</td><td>慢慢走，避開人潮的時段。</td></tr>
+      <tr><td class="time">16:00</td><td class="place">台南鐵道飯店遺址周邊</td><td>戰後拆除，今為運河與台南文學館之間。憑想像感受。</td></tr>
+      <tr class="highlight"><td class="time">17:30</td><td class="place"><span class="chapter-tag">第 6 章</span>冬瓜茶老店</td><td><strong>冬瓜茶</strong>——義豐冬瓜茶（1912 年創立）／兩角銀冬瓜茶。請坐下來喝，不要外帶。</td></tr>
+      <tr><td class="time">19:00</td><td class="place">老宅晚餐</td><td>阿霞飯店（老台南宴客菜）／府城三大牛肉湯。</td></tr>
+      <tr><td class="time">夜宿</td><td class="place">台南老宅旅店</td><td>謝宅 / Paripari Apt.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="quote-card">
+    <div class="quote-card-label">TODAY'S LINE　今日金句</div>
+    <p class="quote-card-body">冰塊在冬瓜茶裡發出細小的碎裂聲。
+那是 1938 年的台南，
+那是我聽過最美的聲音。」</p>
+  </div>
+</section>
+
+<!-- ========== DAY 6 ========== -->
+<section class="day-section" id="day6">
+  <div class="day-header">
+    <div class="day-number">陸</div>
+    <div class="day-header-meta">
+      <div class="day-act">ACT IV-B　第四幕下</div>
+      <h2 class="day-title">裂痕</h2>
+      <div class="day-route">台南 → 高雄</div>
+      <div class="day-emotion">最甜蜜之後就是最痛。咖哩與壽喜燒，親密與決裂在同一天發生</div>
+    </div>
+  </div>
+
+  <div class="day-chapters">對應章節　<strong>第 7 章〈咖哩〉、第 8 章〈壽喜燒〉</strong></div>
+
+  <div class="director-note">
+    <div class="director-note-label">DIRECTOR'S NOTE　導演手記</div>
+    <p class="director-note-body">小說裡這兩章原本不在同一天，但作為導演，我把它們壓縮——讓你在一天之內體驗親密的頂點與裂痕的爆發。中午的土魠魚咖哩，是王千鶴展現「國際視野」的時刻；深夜的豬肉壽喜燒，是兩人最深的對話，也是衝突浮現的場合。記得：壽喜燒是「跟喜歡的人一起吃的料理」——但喜歡，不代表能走在一起。</p>
+  </div>
+
+  <table class="schedule-table">
+    <thead><tr><th>時段</th><th>場景</th><th>內容</th></tr></thead>
+    <tbody>
+      <tr><td class="time">09:00</td><td class="place">台南→高雄</td><td>區間車約 40 分鐘 / 自強號約 30 分鐘。</td></tr>
+      <tr><td class="time">10:00</td><td class="place">打狗英國領事館．哈瑪星</td><td>1879 年建。哈瑪星是日治時期最現代化的港口聚落。</td></tr>
+      <tr class="highlight"><td class="time">12:30</td><td class="place"><span class="chapter-tag">第 7 章</span>哈瑪星．土魠魚咖哩</td><td><strong>咖哩</strong>——在哈瑪星／鹽埕區老店，吃台式土魠魚咖哩。重點：咖哩是「外來香料 + 在地海魚」的融合，正是王千鶴的隱喻。</td></tr>
+      <tr><td class="time">14:30</td><td class="place">旗津渡輪．旗津老街</td><td>體驗港埠生活。</td></tr>
+      <tr><td class="time">16:30</td><td class="place">駁二藝術特區</td><td>老倉庫文化區，發呆休息。</td></tr>
+      <tr><td class="time">18:00</td><td class="place">鹽埕區晚餐前準備</td><td>—</td></tr>
+      <tr class="highlight"><td class="time">19:30</td><td class="place"><span class="chapter-tag">第 8 章</span>豬肉壽喜燒晚餐</td><td><strong>壽喜燒</strong>——昭和氛圍的日式老店。<em>點豬肉而非牛肉</em>（小說中為顧及台灣人不吃牛的習俗）。與同行者進行「真正的對話」——這是小說裡兩人最深的一頓飯。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="quote-card">
+    <div class="quote-card-label">TODAY'S LINE　今日金句</div>
+    <p class="quote-card-body">壽喜燒的醬汁愈煮愈濃。
+我說：『不如妳跟我回日本吧。』
+她沒有抬頭。她說：『青山小姐，您的好意，是把我當成您的延伸。』
+——醬汁繼續煮，肉繼續熟。我們之間，再也沒有人說話。」</p>
+  </div>
+</section>
+
+<!-- ========== DAY 7 ========== -->
+<section class="day-section" id="day7">
+  <div class="day-header">
+    <div class="day-number">柒</div>
+    <div class="day-header-meta">
+      <div class="day-act">FINALE　終幕</div>
+      <h2 class="day-title">和解</h2>
+      <div class="day-route">高雄 → 台中</div>
+      <div class="day-emotion">回到起點。沒做的菜，與 1938 年的同一碗冰</div>
+    </div>
+  </div>
+
+  <div class="day-chapters">對應章節　<strong>第 10 章〈兜麵〉（口述未做）、第 12 章〈蜜豆冰〉</strong></div>
+
+  <div class="director-note">
+    <div class="director-note-label">DIRECTOR'S NOTE　導演手記</div>
+    <p class="director-note-body">這趟旅程結束在台中——青山千鶴子的駐居地，也是這本小說敘事的真正起點。小說的最後一道菜「蜜豆冰」，是青山多年後回望這段友誼時所寫。我們今天就坐在 1938 年創立的辛發亭——與小說設定同年的店——吃同樣一碗蜜豆冰。中午餐桌上，請你對同行者提一句：「那道兜麵，我們始終沒做出來。」這就是和解的方式——承認有些事沒能完成，但我們曾並肩走過。</p>
+  </div>
+
+  <table class="schedule-table">
+    <thead><tr><th>時段</th><th>場景</th><th>內容</th></tr></thead>
+    <tbody>
+      <tr><td class="time">08:30</td><td class="place">高雄左營高鐵→台中</td><td>約 45 分鐘。</td></tr>
+      <tr><td class="time">10:00</td><td class="place">審計新村／勤美綠園道</td><td>抵達後的緩衝散步。</td></tr>
+      <tr class="highlight"><td class="time">12:00</td><td class="place"><span class="chapter-tag">第 10 章</span>「沒做出來的兜麵」午餐</td><td><strong>兜麵（不點）</strong>——選泉州料理／台菜老店。點菜時看著菜單上的「兜麵」項目，告訴同行者：「這道，我們不點。」——整趟旅程最重要的儀式。</td></tr>
+      <tr><td class="time">14:00</td><td class="place">台中文學館再訪</td><td>跟 Day 2 同一個地方，但已是不同的眼光。</td></tr>
+      <tr><td class="time">15:30</td><td class="place">綠川．柳川散步</td><td>慢慢走向終點。</td></tr>
+      <tr class="highlight"><td class="time">16:30</td><td class="place"><span class="chapter-tag">第 12 章</span>辛發亭．蜜豆冰</td><td><strong>蜜豆冰</strong>——一中街辛發亭（1938 年創立，與小說同年）。這碗冰，就是青山千鶴子在 1939 年離台前最後吃的那碗。</td></tr>
+      <tr><td class="time">18:30</td><td class="place">結束．台中車站</td><td>搭車回家。或續宿一晚。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="quote-card">
+    <div class="quote-card-label">FINAL LINE　終章金句</div>
+    <p class="quote-card-body">我終究沒有把她帶回日本。
+我終究沒有吃到她說要做給我的兜麵。
+但每一年夏天，當我在東京的廚房裡剝開一顆瓜子、
+想起一杯冬瓜茶在玻璃杯裡的碎冰聲、
+我都知道——
+我曾經與一個叫王千鶴的女人，並肩走過整條縱貫線。
+而那碗蜜豆冰，我們是一起吃完的。」</p>
+  </div>
+</section>
+
+<!-- ========== APPENDIX ========== -->
+<section class="appendix" id="appendix">
+  <div class="section-eyebrow">APPENDIX</div>
+  <h2 class="section-title">12 章 12 道菜　完整對照</h2>
+
+  <div class="chapter-grid">
+    <div class="chapter-card">
+      <div class="chapter-num">第 一 章</div>
+      <div class="chapter-food">瓜子</div>
+      <div class="chapter-meta">D2 晚．台中</div>
+      <div class="chapter-fn">相遇的儀式</div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">第 二 章</div>
+      <div class="chapter-food">米篩目</div>
+      <div class="chapter-meta">D2 中．新竹</div>
+      <div class="chapter-fn">過渡的庶民料理</div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">第 三 章</div>
+      <div class="chapter-food">麻薏湯</div>
+      <div class="chapter-meta">D3 早．台中第二市場</div>
+      <div class="chapter-fn">揭露身世</div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">第 四 章</div>
+      <div class="chapter-food">生魚片</div>
+      <div class="chapter-meta">D1 下午．基隆</div>
+      <div class="chapter-fn">殖民凝視</div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">第 五 章</div>
+      <div class="chapter-food">肉臊</div>
+      <div class="chapter-meta">D5 中．台南</div>
+      <div class="chapter-fn">在地代表</div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">第 六 章</div>
+      <div class="chapter-food">冬瓜茶</div>
+      <div class="chapter-meta">D5 傍晚．台南</div>
+      <div class="chapter-fn">甜蜜記憶</div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">第 七 章</div>
+      <div class="chapter-food">咖哩</div>
+      <div class="chapter-meta">D6 中．高雄哈瑪星</div>
+      <div class="chapter-fn">國際視野</div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">第 八 章</div>
+      <div class="chapter-food">壽喜燒</div>
+      <div class="chapter-meta">D6 晚．高雄</div>
+      <div class="chapter-fn">親密頂點＋裂痕</div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">第 九 章</div>
+      <div class="chapter-food">菜尾湯</div>
+      <div class="chapter-meta">D4 晚．嘉義</div>
+      <div class="chapter-fn">融合儀式</div>
+    </div>
+    <div class="chapter-card dropped">
+      <div class="chapter-num">第 十 章</div>
+      <div class="chapter-food">兜麵</div>
+      <div class="chapter-meta">D7 中．台中（不點）</div>
+      <div class="chapter-fn">未完成的承諾</div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">第十一章</div>
+      <div class="chapter-food">鹹蛋糕</div>
+      <div class="chapter-meta">D3 下午．豐原雪花齋</div>
+      <div class="chapter-fn">傲慢覺察</div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">第十二章</div>
+      <div class="chapter-food">蜜豆冰</div>
+      <div class="chapter-meta">D7 傍晚．台中辛發亭</div>
+      <div class="chapter-fn">和解收束</div>
+    </div>
+  </div>
+
+  <div class="tips">
+    <h3>給旅人的三個建議</h3>
+    <ol>
+      <li><strong>慢慢吃。</strong>這趟旅程的速度是 1938 年的速度，不是 2026 年的速度。每一口都要值得記得。</li>
+      <li><strong>與同行者建立角色。</strong>兩人輪流扮演青山與王千鶴，會讓菜本身產生戲劇張力——一個是凝視者，一個是被凝視者，角色互換時，料理的味道會跟著不同。</li>
+      <li><strong>隨身攜帶一本《臺灣漫遊錄》。</strong>每天早上在火車上、每晚睡前各讀一章，讓書與身體同步走過縱貫線。</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <h3>關於這份行程</h3>
+  <p>本行程以楊双子《臺灣漫遊錄》（2020，春山出版）為腳本設計。<br>
+  小說曾獲 2024 美國國家圖書獎翻譯文學獎、2024 日本翻譯大賞、2026 國際布克獎。</p>
+  <p>所有引文為導演式創作，非小說原文。實際旅行前請確認店家營業狀態與季節限定餐點。</p>
+  <div class="sources">— A Director's Cut by Claude × 真程旅遊 —</div>
+</footer>
+
+</body>
+</html>
