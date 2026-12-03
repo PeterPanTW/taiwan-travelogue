@@ -230,6 +230,34 @@
     color: var(--copper);
   }
 
+  .lang-switch {
+    display: flex;
+    gap: 0.3rem;
+    list-style: none;
+  }
+
+  .lang-switch a {
+    display: inline-block;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8rem;
+    text-decoration: none;
+    color: var(--gray);
+    border: 1px solid var(--paper-deep);
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+  }
+
+  .lang-switch a.active {
+    background: var(--forest);
+    color: var(--paper);
+    border-color: var(--forest);
+  }
+
+  .lang-switch a:hover:not(.active) {
+    border-color: var(--copper);
+    color: var(--copper);
+  }
+
   /* ========== Story Arc ========== */
   .story-arc {
     max-width: 1200px;
@@ -713,6 +741,11 @@
       <li><a href="#day6">D6 裂痕</a></li>
       <li><a href="#day7">D7 和解</a></li>
       <li><a href="#appendix">章節對照</a></li>
+    </ul>
+    <ul class="lang-switch">
+      <li><a href="index.html" class="active">中</a></li>
+      <li><a href="en.html">EN</a></li>
+      <li><a href="ja.html">日</a></li>
     </ul>
   </div>
 </nav>
