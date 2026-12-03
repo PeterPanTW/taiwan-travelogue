@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taiwan Travelogue — A Seven-Day Director's Cut</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --paper: #f5ede0;
+    --paper-deep: #ebe0cc;
+    --forest: #2a4a3a;
+    --copper: #b85c38;
+    --vermilion: #c63b34;
+    --gold: #b88a3e;
+    --gray: #6b6b6b;
+    --shadow: rgba(26,26,26,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans TC', 'Shippori Mincho', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.85;
+    font-size: 16px;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(184,138,62,0.04) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(42,74,58,0.04) 0%, transparent 50%);
+  }
+
+  /* ========== Hero ========== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    position: relative;
+    background:
+      linear-gradient(135deg, rgba(42,74,58,0.92), rgba(26,26,26,0.85)),
+      repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.02) 2px, rgba(255,255,255,0.02) 4px);
+    color: var(--paper);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: "漫遊錄";
+    position: absolute;
+    font-family: 'Shippori Mincho', serif;
+    font-size: 32rem;
+    color: rgba(184,138,62,0.05);
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    writing-mode: vertical-rl;
+    top: 50%;
+    left: 5%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    line-height: 0.9;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.6em;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(2.5rem, 6vw, 5.5rem);
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero h1 .ruby {
+    display: block;
+    font-size: 0.4em;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+
+  .hero-sub {
+    font-family: 'Shippori Mincho', serif;
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+    letter-spacing: 0.1em;
+    color: var(--paper-deep);
+    max-width: 700px;
+    margin-bottom: 3rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-quote {
+    font-family: 'Noto Serif TC', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--paper-deep);
+    border-left: 2px solid var(--gold);
+    padding-left: 1.5rem;
+    max-width: 600px;
+    text-align: left;
+    margin-bottom: 3rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-quote cite {
+    display: block;
+    margin-top: 0.8rem;
+    font-style: normal;
+    font-size: 0.9rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-meta-item {
+    text-align: center;
+  }
+
+  .hero-meta-item .num {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+  }
+
+  .hero-meta-item .label {
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    color: var(--paper-deep);
+    margin-top: 0.5rem;
+    text-transform: uppercase;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    animation: pulse 2s infinite;
+    text-transform: uppercase;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; transform: translate(-50%, 0); }
+    50% { opacity: 1; transform: translate(-50%, 8px); }
+  }
+
+  /* ========== Navigation ========== */
+  .day-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(245,237,224,0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--paper-deep);
+    padding: 1rem 0;
+    box-shadow: 0 2px 20px var(--shadow);
+  }
+
+  .day-nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .day-nav-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    color: var(--forest);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .day-nav-links {
+    display: flex;
+    gap: 0.4rem;
+    list-style: none;
+    flex-wrap: wrap;
+  }
+
+  .day-nav-links a {
+    display: inline-block;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+    text-decoration: none;
+    color: var(--ink);
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+
+  .day-nav-links a:hover {
+    border-color: var(--copper);
+    color: var(--copper);
+  }
+
+  .lang-switch {
+    display: flex;
+    gap: 0.3rem;
+    list-style: none;
+  }
+
+  .lang-switch a {
+    display: inline-block;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8rem;
+    text-decoration: none;
+    color: var(--gray);
+    border: 1px solid var(--paper-deep);
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+  }
+
+  .lang-switch a.active {
+    background: var(--forest);
+    color: var(--paper);
+    border-color: var(--forest);
+  }
+
+  .lang-switch a:hover:not(.active) {
+    border-color: var(--copper);
+    color: var(--copper);
+  }
+
+  /* ========== Story Arc ========== */
+  .story-arc {
+    max-width: 1200px;
+    margin: 5rem auto;
+    padding: 0 2rem;
+  }
+
+  .section-eyebrow {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    color: var(--copper);
+    text-align: center;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--forest);
+    margin-bottom: 3rem;
+    letter-spacing: 0.02em;
+  }
+
+  .arc-chart {
+    position: relative;
+    background: white;
+    border: 1px solid var(--paper-deep);
+    padding: 3rem 2rem;
+    box-shadow: 0 4px 24px var(--shadow);
+  }
+
+  .arc-svg {
+    width: 100%;
+    height: 240px;
+  }
+
+  .arc-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .arc-day-cell {
+    text-align: center;
+    padding: 0.8rem 0.4rem;
+    border-top: 2px solid var(--paper-deep);
+  }
+
+  .arc-day-cell.peak {
+    border-top-color: var(--vermilion);
+  }
+
+  .arc-day-num {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--forest);
+  }
+
+  .arc-day-emo {
+    font-size: 0.8rem;
+    color: var(--copper);
+    margin-top: 0.3rem;
+    letter-spacing: 0.05em;
+  }
+
+  .arc-day-city {
+    font-size: 0.72rem;
+    color: var(--gray);
+    margin-top: 0.2rem;
+  }
+
+  /* ========== Day section ========== */
+  .day-section {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 6rem 2rem 2rem;
+    scroll-margin-top: 80px;
+  }
+
+  .day-header {
+    display: flex;
+    align-items: flex-end;
+    gap: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 3rem;
+  }
+
+  .day-number {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 6rem;
+    font-weight: 900;
+    line-height: 0.85;
+    color: var(--forest);
+    letter-spacing: -0.02em;
+  }
+
+  .day-header-meta {
+    flex: 1;
+    padding-bottom: 1rem;
+  }
+
+  .day-act {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    color: var(--copper);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+  }
+
+  .day-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.02em;
+  }
+
+  .day-route {
+    font-size: 1rem;
+    color: var(--gray);
+    letter-spacing: 0.02em;
+    margin-bottom: 0.4rem;
+  }
+
+  .day-emotion {
+    font-size: 1.05rem;
+    color: var(--forest);
+    font-style: italic;
+  }
+
+  .day-chapters {
+    background: var(--paper-deep);
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 2.5rem;
+    border-left: 4px solid var(--copper);
+    font-size: 0.95rem;
+  }
+
+  .day-chapters strong {
+    color: var(--copper);
+    letter-spacing: 0.02em;
+  }
+
+  .director-note {
+    background: white;
+    border: 1px solid var(--paper-deep);
+    border-left: 4px solid var(--forest);
+    padding: 1.8rem 2rem;
+    margin-bottom: 2.5rem;
+    box-shadow: 0 2px 12px var(--shadow);
+  }
+
+  .director-note-label {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--forest);
+    margin-bottom: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .director-note-body {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.05rem;
+    color: var(--ink);
+    line-height: 1.9;
+  }
+
+  .schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2.5rem;
+    background: white;
+    box-shadow: 0 2px 12px var(--shadow);
+  }
+
+  .schedule-table thead {
+    background: var(--forest);
+    color: var(--paper);
+  }
+
+  .schedule-table th {
+    padding: 1rem 1.2rem;
+    text-align: left;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  .schedule-table td {
+    padding: 1rem 1.2rem;
+    border-bottom: 1px solid var(--paper-deep);
+    vertical-align: top;
+    font-size: 0.95rem;
+  }
+
+  .schedule-table tbody tr:hover {
+    background: var(--paper);
+  }
+
+  .schedule-table td.time {
+    font-family: 'Shippori Mincho', serif;
+    color: var(--copper);
+    font-weight: 700;
+    white-space: nowrap;
+    width: 15%;
+  }
+
+  .schedule-table td.place {
+    font-weight: 700;
+    color: var(--forest);
+    width: 25%;
+  }
+
+  .schedule-table tr.highlight td.place {
+    color: var(--vermilion);
+  }
+
+  .schedule-table tr.highlight {
+    background: linear-gradient(90deg, rgba(198,59,52,0.06), transparent);
+  }
+
+  .chapter-tag {
+    display: inline-block;
+    background: var(--vermilion);
+    color: var(--paper);
+    font-size: 0.7rem;
+    padding: 0.15rem 0.6rem;
+    margin-right: 0.5rem;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .quote-card {
+    background: linear-gradient(135deg, var(--forest), #1d3528);
+    color: var(--paper);
+    padding: 3rem 2.5rem;
+    margin: 2.5rem 0;
+    position: relative;
+    box-shadow: 0 8px 32px rgba(42,74,58,0.3);
+  }
+
+  .quote-card::before {
+    content: "“";
+    position: absolute;
+    top: 1rem;
+    left: 1.5rem;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 6rem;
+    color: var(--gold);
+    line-height: 1;
+    opacity: 0.5;
+  }
+
+  .quote-card-label {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 2;
+    text-transform: uppercase;
+  }
+
+  .quote-card-body {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.2rem;
+    line-height: 2;
+    color: var(--paper);
+    font-style: italic;
+    white-space: pre-line;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ========== Appendix ========== */
+  .appendix {
+    max-width: 1200px;
+    margin: 6rem auto 4rem;
+    padding: 0 2rem;
+  }
+
+  .chapter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .chapter-card {
+    background: white;
+    padding: 1.5rem 1.2rem;
+    border-top: 3px solid var(--copper);
+    box-shadow: 0 2px 12px var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .chapter-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px var(--shadow);
+  }
+
+  .chapter-card.dropped {
+    opacity: 0.5;
+    border-top-color: var(--gray);
+    border-top-style: dashed;
+  }
+
+  .chapter-num {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.8rem;
+    color: var(--copper);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .chapter-food {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--forest);
+    margin: 0.5rem 0;
+  }
+
+  .chapter-meta {
+    font-size: 0.82rem;
+    color: var(--gray);
+    margin-bottom: 0.5rem;
+  }
+
+  .chapter-fn {
+    font-size: 0.9rem;
+    color: var(--ink);
+    line-height: 1.6;
+    margin-top: 0.6rem;
+    padding-top: 0.6rem;
+    border-top: 1px dashed var(--paper-deep);
+  }
+
+  .tips {
+    background: white;
+    padding: 2.5rem;
+    box-shadow: 0 4px 24px var(--shadow);
+    border-top: 4px solid var(--gold);
+  }
+
+  .tips h3 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.5rem;
+    color: var(--forest);
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.02em;
+  }
+
+  .tips ol {
+    list-style: none;
+    counter-reset: tip-counter;
+  }
+
+  .tips li {
+    counter-increment: tip-counter;
+    padding-left: 3rem;
+    position: relative;
+    margin-bottom: 1.2rem;
+    font-size: 1.02rem;
+    line-height: 1.8;
+  }
+
+  .tips li::before {
+    content: counter(tip-counter, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.8rem;
+    color: var(--copper);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  /* ========== Footer ========== */
+  footer {
+    background: var(--ink);
+    color: var(--paper-deep);
+    padding: 4rem 2rem 2rem;
+    text-align: center;
+    margin-top: 6rem;
+  }
+
+  footer h3 {
+    font-family: 'Noto Serif TC', serif;
+    color: var(--gold);
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    letter-spacing: 0.05em;
+  }
+
+  footer p {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0 auto 1rem;
+  }
+
+  footer .sources {
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    color: var(--gray);
+    letter-spacing: 0.05em;
+  }
+
+  /* ========== Responsive ========== */
+  @media (max-width: 768px) {
+    .day-header { flex-direction: column; align-items: flex-start; gap: 0; }
+    .day-number { font-size: 4rem; }
+    .day-title { font-size: 1.5rem; }
+    .schedule-table td.time { width: auto; }
+    .schedule-table thead { display: none; }
+    .schedule-table tr { display: block; padding: 1rem 0; border-bottom: 1px solid var(--paper-deep); }
+    .schedule-table td { display: block; padding: 0.3rem 1rem; border: none; }
+    .hero::before { font-size: 18rem; }
+    .day-nav-inner { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="hero-eyebrow">A SEVEN-DAY DIRECTOR'S CUT</div>
+  <h1>
+    <span class="ruby">TAIWAN TRAVELOGUE</span>
+    The Full Length of the Trunk Line
+  </h1>
+  <div class="hero-sub">Script by a novel. Dialogue by food. Timeline by rail.</div>
+
+  <div class="hero-quote">
+    Every dish we shared was a conversation held in silence.
+    <cite>— Chihiro Aoyama (a fictional line)</cite>
+  </div>
+
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <span class="num">7</span>
+      <span class="label">Days</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="num">11</span>
+      <span class="label">Dishes</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="num">8</span>
+      <span class="label">Cities</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="num">5</span>
+      <span class="label">Acts</span>
+    </div>
+  </div>
+
+  <div class="scroll-hint">↓ &nbsp;Begin the Prologue</div>
+</section>
+
+<!-- ========== NAVIGATION ========== -->
+<nav class="day-nav">
+  <div class="day-nav-inner">
+    <div class="day-nav-title">Trunk Line Itinerary</div>
+    <ul class="day-nav-links">
+      <li><a href="#arc">Story Arc</a></li>
+      <li><a href="#day1">D1 Gaze</a></li>
+      <li><a href="#day2">D2 Encounter</a></li>
+      <li><a href="#day3">D3 Unveiling</a></li>
+      <li><a href="#day4">D4 Together</a></li>
+      <li><a href="#day5">D5 Intimacy</a></li>
+      <li><a href="#day6">D6 Rupture</a></li>
+      <li><a href="#day7">D7 Reconciliation</a></li>
+      <li><a href="#appendix">Chapter Index</a></li>
+    </ul>
+    <ul class="lang-switch">
+      <li><a href="index.html">中</a></li>
+      <li><a href="en.html" class="active">EN</a></li>
+      <li><a href="ja.html">日</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ========== STORY ARC ========== -->
+<section class="story-arc" id="arc">
+  <div class="section-eyebrow">DRAMATIC ARC</div>
+  <h2 class="section-title">Seven Days, Five Acts — the Emotional Arc</h2>
+
+  <div class="arc-chart">
+    <svg class="arc-svg" viewBox="0 0 700 240" preserveAspectRatio="none">
+      <!-- background grid -->
+      <line x1="0" y1="120" x2="700" y2="120" stroke="#ebe0cc" stroke-dasharray="4 4"/>
+      <!-- arc path: D1 low→D3 mid-high→D5 peak high→D6 spike→D7 medium close -->
+      <path d="M 50 180 Q 100 160 150 140 T 250 100 T 350 70 T 450 40 T 550 90 T 650 110"
+            stroke="#b85c38" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- dots -->
+      <circle cx="50" cy="180" r="6" fill="#2a4a3a"/>
+      <circle cx="150" cy="140" r="6" fill="#2a4a3a"/>
+      <circle cx="250" cy="100" r="6" fill="#2a4a3a"/>
+      <circle cx="350" cy="70" r="6" fill="#2a4a3a"/>
+      <circle cx="450" cy="40" r="8" fill="#c63b34"/>
+      <circle cx="550" cy="90" r="8" fill="#c63b34"/>
+      <circle cx="650" cy="110" r="6" fill="#b88a3e"/>
+      <!-- labels (emotions) -->
+      <text x="50" y="205" text-anchor="middle" font-family="Noto Serif TC" font-size="11" fill="#6b6b6b">Gaze</text>
+      <text x="150" y="165" text-anchor="middle" font-family="Noto Serif TC" font-size="11" fill="#6b6b6b">Encounter</text>
+      <text x="250" y="125" text-anchor="middle" font-family="Noto Serif TC" font-size="11" fill="#6b6b6b">Unveiling</text>
+      <text x="350" y="95" text-anchor="middle" font-family="Noto Serif TC" font-size="11" fill="#6b6b6b">Together</text>
+      <text x="450" y="30" text-anchor="middle" font-family="Noto Serif TC" font-size="12" fill="#c63b34" font-weight="bold">Intimacy</text>
+      <text x="550" y="80" text-anchor="middle" font-family="Noto Serif TC" font-size="12" fill="#c63b34" font-weight="bold">Rupture</text>
+      <text x="650" y="135" text-anchor="middle" font-family="Noto Serif TC" font-size="11" fill="#b88a3e">Reconciliation</text>
+    </svg>
+
+    <div class="arc-days">
+      <div class="arc-day-cell"><div class="arc-day-num">D1</div><div class="arc-day-emo">Prologue</div><div class="arc-day-city">Taipei · Keelung · Beitou</div></div>
+      <div class="arc-day-cell"><div class="arc-day-num">D2</div><div class="arc-day-emo">Act I</div><div class="arc-day-city">North → Taichung</div></div>
+      <div class="arc-day-cell"><div class="arc-day-num">D3</div><div class="arc-day-emo">Act II</div><div class="arc-day-city">Taichung · Fengyuan</div></div>
+      <div class="arc-day-cell"><div class="arc-day-num">D4</div><div class="arc-day-emo">Act III</div><div class="arc-day-city">Changhua · Chiayi</div></div>
+      <div class="arc-day-cell peak"><div class="arc-day-num">D5</div><div class="arc-day-emo">Act IV-A</div><div class="arc-day-city">Tainan</div></div>
+      <div class="arc-day-cell peak"><div class="arc-day-num">D6</div><div class="arc-day-emo">Act IV-B</div><div class="arc-day-city">Kaohsiung</div></div>
+      <div class="arc-day-cell"><div class="arc-day-num">D7</div><div class="arc-day-emo">Finale</div><div class="arc-day-city">Back to Taichung</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== DAY 1 ========== -->
+<section class="day-section" id="day1">
+  <div class="day-header">
+    <div class="day-number">I</div>
+    <div class="day-header-meta">
+      <div class="day-act">PROLOGUE</div>
+      <h2 class="day-title">Gaze</h2>
+      <div class="day-route">Taipei → Keelung → Beitou</div>
+      <div class="day-emotion">A stranger sets foot on the colony for the first time, eyes full of curiosity and judgment</div>
+    </div>
+  </div>
+
+  <div class="day-chapters">Corresponding chapter　<strong>Ch. 4 "Sashimi"</strong></div>
+
+  <div class="director-note">
+    <div class="director-note-label">DIRECTOR'S NOTE</div>
+    <p class="director-note-body">Chihiro Aoyama's journey to Taiwan begins at the wharf. A Japanese writer arrives in the empire's southern territory, and the first things she sees aren't rice fields or temples, but the port, the railway, and sashimi — things a Japanese traveler already "knows." Today we deliberately avoid Taiwanese flavors. We eat what the Japanese "think they already understand," so that the awakening of the next six days can land harder.</p>
+  </div>
+
+  <table class="schedule-table">
+    <thead><tr><th>Time</th><th>Scene</th><th>Details</th></tr></thead>
+    <tbody>
+      <tr><td class="time">09:00</td><td class="place">Taipei Station · North Gate</td><td>Walk from Taipei Station to the North Gate — a Qing-era city gate, the route Aoyama would have taken into the city by rail in 1938.</td></tr>
+      <tr><td class="time">10:30</td><td class="place">Site of the Taipei Railway Hotel</td><td>Now around Shin Kong Mitsukoshi's station branch. From 1908–1945, the most lavish Western-style hotel on the island, where Aoyama once stayed.</td></tr>
+      <tr><td class="time">12:00</td><td class="place">Lunch near Zhongshan Hall</td><td>A transitional meal: pick a Shōwa-era old shop and order a Japanese-Western fusion set.</td></tr>
+      <tr><td class="time">14:30</td><td class="place">Local train to Keelung</td><td>About 50 minutes, tracing the coastline.</td></tr>
+      <tr class="highlight"><td class="time">15:30</td><td class="place"><span class="chapter-tag">Ch. 4</span>Kanziding Fish Market · Temple Night Market</td><td><strong>Sashimi</strong> — eat the dish most familiar to the Japanese palate, right at the harbor, and gaze at Taiwan.</td></tr>
+      <tr><td class="time">17:30</td><td class="place">Xinbeitou Branch Line</td><td>Ride back toward Taipei and transfer, retracing the hot-spring branch line mentioned in the novel.</td></tr>
+      <tr><td class="time">19:30</td><td class="place">Beitou Hot Spring Museum (exterior walk)</td><td>Built in 1913, a public bathhouse from the colonial era.</td></tr>
+      <tr><td class="time">Overnight</td><td class="place">An old inn in Beitou</td><td>Recommended: Longnice Hot Spring (a century-old bathhouse) or a Japanese-style hot spring inn.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="quote-card">
+    <div class="quote-card-label">TODAY'S LINE</div>
+    <p class="quote-card-body">I thought the finest sashimi I'd ever had was in Tsukiji.
+After that plate of freshly sliced wahoo by Keelung harbor,
+I understood: the sea is not only one sea, and fish is not only one flavor."</p>
+  </div>
+</section>
+
+<!-- ========== DAY 2 ========== -->
+<section class="day-section" id="day2">
+  <div class="day-header">
+    <div class="day-number">II</div>
+    <div class="day-header-meta">
+      <div class="day-act">ACT I</div>
+      <h2 class="day-title">Encounter</h2>
+      <div class="day-route">Beitou → Taipei → Hsinchu → Taichung</div>
+      <div class="day-emotion">Crossing half the length of the trunk line, the true stage of the story slowly rises</div>
+    </div>
+  </div>
+
+  <div class="day-chapters">Corresponding chapters　<strong>Ch. 1 "Watermelon Seeds", Ch. 2 "Rice Noodle Thread"</strong></div>
+
+  <div class="director-note">
+    <div class="director-note-label">DIRECTOR'S NOTE</div>
+    <p class="director-note-body">Chihiro Aoyama's "year in Taiwan" is based in Taichung. Today we retrace that pivotal train ride: south from the imperial capital Taipei to the city where she would lodge for a year. As the train crosses the Hsinchu-Miaoli hills, eat a bowl of Hakka rice-noodle thread; once in Taichung, crack watermelon seeds over tea while waiting for Wang Chien-ho to appear.</p>
+  </div>
+
+  <table class="schedule-table">
+    <thead><tr><th>Time</th><th>Scene</th><th>Details</th></tr></thead>
+    <tbody>
+      <tr><td class="time">08:00</td><td class="place">Breakfast in Beitou, train back to Taipei</td><td>Check out, head south.</td></tr>
+      <tr><td class="time">10:00</td><td class="place">South along the trunk line</td><td>Deliberately skip the high-speed rail. In your seat, begin reading Chapter 1 of Taiwan Travelogue.</td></tr>
+      <tr class="highlight"><td class="time">12:30</td><td class="place"><span class="chapter-tag">Ch. 2</span>Hsinchu — rice-noodle thread lunch</td><td><strong>Rice-noodle thread</strong> — a staple of Hakka home cooking (try Huang Mama's rice noodles near Zhudong Central Market).</td></tr>
+      <tr><td class="time">14:30</td><td class="place">Arrive in Taichung</td><td>Check in to a hotel in the old downtown (Hotel Day+, near the Miyahara Eye Hospital building).</td></tr>
+      <tr><td class="time">15:30</td><td class="place">Taichung Literature Museum</td><td>The former Taichung Police dormitory compound — Japanese-era housing that best evokes the novel's setting.</td></tr>
+      <tr><td class="time">17:00</td><td class="place">Walk through Second Market</td><td>Get your bearings for tomorrow's jute-leaf soup.</td></tr>
+      <tr class="highlight"><td class="time">18:30</td><td class="place"><span class="chapter-tag">Ch. 1</span>An old teahouse — watermelon seeds</td><td><strong>Watermelon seeds</strong> — at a teahouse with colonial-era atmosphere (Fourth Credit Union / Miyahara Eye Hospital's evening wing), order seeds, tea, and small snacks. The ritual of "encounter."</td></tr>
+    </tbody>
+  </table>
+
+  <div class="quote-card">
+    <div class="quote-card-label">TODAY'S LINE</div>
+    <p class="quote-card-body">Cracking a watermelon seed in the rocking carriage,
+the shell stays in the palm, the kernel goes into the mouth.
+This island, too, is eaten this way — one skin peeled off at a time, a mark left behind."</p>
+  </div>
+</section>
+
+<!-- ========== DAY 3 ========== -->
+<section class="day-section" id="day3">
+  <div class="day-header">
+    <div class="day-number">III</div>
+    <div class="day-header-meta">
+      <div class="day-act">ACT II</div>
+      <h2 class="day-title">Unveiling</h2>
+      <div class="day-route">Taichung (Nantun · Second Market · Fengyuan)</div>
+      <div class="day-emotion">The pivotal day. Today you will feel the moment that hurt Chihiro Aoyama most — discovering that "kindness" was, in fact, arrogance</div>
+    </div>
+  </div>
+
+  <div class="day-chapters">Corresponding chapters　<strong>Ch. 3 "Jute-Leaf Soup", Ch. 11 "Salted Sponge Cake"</strong></div>
+
+  <div class="director-note">
+    <div class="director-note-label">DIRECTOR'S NOTE</div>
+    <p class="director-note-body">This is the day of greatest dramatic tension on the whole trip. The morning's jute-leaf soup is the occasion on which Wang Chien-ho reveals her origins (born to a concubine); the afternoon's salted sponge cake is the moment Chihiro Aoyama first truly sees her own sense of superiority. Placing both dishes on the same day lets you feel, in your own body, the novel's emotional arc from curiosity → closeness → collision.</p>
+  </div>
+
+  <table class="schedule-table">
+    <thead><tr><th>Time</th><th>Scene</th><th>Details</th></tr></thead>
+    <tbody>
+      <tr class="highlight"><td class="time">08:30</td><td class="place"><span class="chapter-tag">Ch. 3</span>Taichung Second Market — jute-leaf soup</td><td><strong>Jute-leaf soup</strong> — a summer-only dish (June–September), served with sweet potato and anchovies. Watch the vendor "pick for 2 hours, customer eats in 5 seconds."</td></tr>
+      <tr><td class="time">10:00</td><td class="place">Nantun Old Street · Wanhe Temple</td><td>The birthplace of jute-leaf cultivation, Taichung's oldest settlement — learn the history of its jute industry.</td></tr>
+      <tr><td class="time">12:00</td><td class="place">Taichung → Fengyuan</td><td>Local train, about 15 minutes.</td></tr>
+      <tr><td class="time">12:30</td><td class="place">Fengyuan Miaodong snack street</td><td>Lunch, your choice.</td></tr>
+      <tr class="highlight"><td class="time">14:00</td><td class="place"><span class="chapter-tag">Ch. 11</span>Xuehuazhai, Fengyuan's original shop — salted sponge cake</td><td><strong>Salted sponge cake</strong> — founded in 1900, a shop praised in person by Prince Kan'in Kotohito when he visited Taiwan in 1923. Pick up salted sponge cake, mung-bean cake, and old-style sugar sponge roll.</td></tr>
+      <tr><td class="time">15:30</td><td class="place">Fengyuan Tzu Chi Temple</td><td>The old street's center of worship.</td></tr>
+      <tr><td class="time">17:00</td><td class="place">Back to Taichung</td><td>Local train.</td></tr>
+      <tr><td class="time">19:00</td><td class="place">A quiet dinner</td><td>Something simple near your hotel. A day to let emotions settle — keep tonight light.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="quote-card">
+    <div class="quote-card-label">TODAY'S LINE</div>
+    <p class="quote-card-body">She broke open the salted sponge cake, revealing the minced-pork filling inside.
+She said: "Miss Aoyama, did you think this sweet was invented by the Japanese?"
+— In that instant, I realized I understood nothing at all."</p>
+  </div>
+</section>
+
+<!-- ========== DAY 4 ========== -->
+<section class="day-section" id="day4">
+  <div class="day-header">
+    <div class="day-number">IV</div>
+    <div class="day-header-meta">
+      <div class="day-act">ACT III</div>
+      <h2 class="day-title">Together</h2>
+      <div class="day-route">Taichung → Changhua → Lukang → Chiayi</div>
+      <div class="day-emotion">The two women begin to truly walk side by side, stepping into the everyday life of the island's ordinary people</div>
+    </div>
+  </div>
+
+  <div class="day-chapters">Corresponding chapter　<strong>Ch. 9 "Leftover Banquet Soup"</strong></div>
+
+  <div class="director-note">
+    <div class="director-note-label">DIRECTOR'S NOTE</div>
+    <p class="director-note-body">At this midpoint of the novel, Aoyama and Wang Chien-ho reach their most harmonious stretch. They leave the shelter of Taichung and go deeper into the island — the fan-shaped roundhouse in Changhua, the temples of Lukang, Chiayi's banquet-catering culture. Tonight's leftover-banquet soup is a ritual of "we have truly become friends" — every dish's leftovers merged into a single pot, a symbol of sharing, of blending, of no longer keeping score between them.</p>
+  </div>
+
+  <table class="schedule-table">
+    <thead><tr><th>Time</th><th>Scene</th><th>Details</th></tr></thead>
+    <tbody>
+      <tr><td class="time">09:00</td><td class="place">Taichung Station — local train</td><td>South to Changhua.</td></tr>
+      <tr><td class="time">09:30</td><td class="place">Changhua Roundhouse</td><td>Built 1922, Asia's only still-operating fan-shaped locomotive roundhouse. A pilgrimage for railway culture.</td></tr>
+      <tr><td class="time">11:00</td><td class="place">Baguashan Great Buddha</td><td>A high vantage over the Changhua plain.</td></tr>
+      <tr><td class="time">12:30</td><td class="place">Changhua meatball lunch</td><td>A-Chang's Meatballs / Beimenkou Meatballs.</td></tr>
+      <tr><td class="time">14:00</td><td class="place">On to Lukang</td><td>Chartered car or bus, about 40 minutes.</td></tr>
+      <tr><td class="time">14:45</td><td class="place">Lukang Old Street · Tianhou Temple · Longshan Temple</td><td>A port town that transitioned from the Qing era into the Japanese colonial period.</td></tr>
+      <tr><td class="time">17:30</td><td class="place">South by train to Chiayi</td><td>High-speed rail shuttle or Taiwan Railways.</td></tr>
+      <tr class="highlight"><td class="time">19:00</td><td class="place"><span class="chapter-tag">Ch. 9</span>Chiayi — a banquet-catering restaurant, leftover soup</td><td><strong>Leftover banquet soup</strong> — book an old restaurant with real banquet-catering roots. The point: the soup should "gather the essence of every dish into a single pot."</td></tr>
+      <tr><td class="time">Overnight</td><td class="place">Old town Chiayi</td><td>Recommended: Maison de Chine Hotel Chiayi — Pear Lady.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="quote-card">
+    <div class="quote-card-label">TODAY'S LINE</div>
+    <p class="quote-card-body">Leftover banquet soup has no secret recipe.
+It has only one principle — take what everyone has left uneaten, and boil it anew into a single pot.
+Suddenly I understood Wang Chien-ho's family. She, too, was that pot of soup."</p>
+  </div>
+</section>
+
+<!-- ========== DAY 5 ========== -->
+<section class="day-section" id="day5">
+  <div class="day-header">
+    <div class="day-number">V</div>
+    <div class="day-header-meta">
+      <div class="day-act">ACT IV-A</div>
+      <h2 class="day-title">Intimacy</h2>
+      <div class="day-route">Chiayi → Tainan</div>
+      <div class="day-emotion">The sweetest day of all. The railway hotel, minced-pork rice, winter melon tea — the afternoon Aoyama would never stop remembering</div>
+    </div>
+  </div>
+
+  <div class="day-chapters">Corresponding chapters　<strong>Ch. 5 "Minced Pork", Ch. 6 "Winter Melon Tea"</strong></div>
+
+  <div class="director-note">
+    <div class="director-note-label">DIRECTOR'S NOTE</div>
+    <p class="director-note-body">In the novel, Tainan is Chihiro Aoyama's happiest memory. One afternoon at the Tainan Railway Hotel, watching ice melt in her glass of winter melon tea, she thinks for the first time, "Maybe I could stay on this island forever." Today, slow down — eat your minced pork slowly, walk slowly, drink your winter melon tea slowly. Give yourself an afternoon you, too, will never stop remembering.</p>
+  </div>
+
+  <table class="schedule-table">
+    <thead><tr><th>Time</th><th>Scene</th><th>Details</th></tr></thead>
+    <tbody>
+      <tr><td class="time">08:00</td><td class="place">Chiayi — turkey rice breakfast</td><td>Water-Fountain Turkey Rice / Liu-Lizhang Chicken Rice.</td></tr>
+      <tr><td class="time">09:30</td><td class="place">Train south to Tainan</td><td>About 40 minutes.</td></tr>
+      <tr><td class="time">10:30</td><td class="place">Tainan Literature Museum (former Tainan Prefectural Hall)</td><td>Designed in 1916 by Matsunosuke Moriyama — the most ornate prefectural hall of the colonial era.</td></tr>
+      <tr><td class="time">11:30</td><td class="place">Hayashi Department Store</td><td>Opened in 1932 — Tainan's first department store with an elevator, which Aoyama may well have visited.</td></tr>
+      <tr class="highlight"><td class="time">12:30</td><td class="place"><span class="chapter-tag">Ch. 5</span>An old minced-pork rice shop</td><td><strong>Minced pork</strong> — Matsu-Cheng Braised Pork Rice / Du Xiaoyue, main branch on Zhongzheng Road. Pair with milkfish soup.</td></tr>
+      <tr><td class="time">14:30</td><td class="place">Shennong Street · Confucius Temple district</td><td>Stroll slowly, avoiding the crowded hours.</td></tr>
+      <tr><td class="time">16:00</td><td class="place">Site of the former Tainan Railway Hotel</td><td>Demolished after the war; today the area between the canal and the Tainan Literature Museum. Picture it in your mind.</td></tr>
+      <tr class="highlight"><td class="time">17:30</td><td class="place"><span class="chapter-tag">Ch. 6</span>An old winter-melon-tea shop</td><td><strong>Winter melon tea</strong> — Yi Feng Winter Melon Tea (founded 1912) / Erjiao Yin Winter Melon Tea. Sit down and drink it — don't take it to go.</td></tr>
+      <tr><td class="time">19:00</td><td class="place">Dinner in an old house</td><td>A-Hsia Restaurant (classic Tainan banquet fare) / one of the city's three famous beef soups.</td></tr>
+      <tr><td class="time">Overnight</td><td class="place">An old-house inn in Tainan</td><td>Hsieh's House / Paripari Apt.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="quote-card">
+    <div class="quote-card-label">TODAY'S LINE</div>
+    <p class="quote-card-body">The ice in the winter melon tea made a small cracking sound.
+That was Tainan in 1938,
+and it was the most beautiful sound I had ever heard."</p>
+  </div>
+</section>
+
+<!-- ========== DAY 6 ========== -->
+<section class="day-section" id="day6">
+  <div class="day-header">
+    <div class="day-number">VI</div>
+    <div class="day-header-meta">
+      <div class="day-act">ACT IV-B</div>
+      <h2 class="day-title">Rupture</h2>
+      <div class="day-route">Tainan → Kaohsiung</div>
+      <div class="day-emotion">After the sweetest moment comes the sharpest pain. Curry and sukiyaki — intimacy and rupture, on the very same day</div>
+    </div>
+  </div>
+
+  <div class="day-chapters">Corresponding chapters　<strong>Ch. 7 "Curry", Ch. 8 "Sukiyaki"</strong></div>
+
+  <div class="director-note">
+    <div class="director-note-label">DIRECTOR'S NOTE</div>
+    <p class="director-note-body">In the novel, these two chapters don't originally fall on the same day — but as director, I've compressed them, so you experience the peak of intimacy and the eruption of rupture within a single day. At noon, wahoo curry is the moment Wang Chien-ho shows her "international outlook"; late at night, pork sukiyaki is the two women's deepest conversation, and also where the conflict surfaces. Remember: sukiyaki is "a dish eaten with someone you love" — but loving someone doesn't mean you can walk the same path.</p>
+  </div>
+
+  <table class="schedule-table">
+    <thead><tr><th>Time</th><th>Scene</th><th>Details</th></tr></thead>
+    <tbody>
+      <tr><td class="time">09:00</td><td class="place">Tainan → Kaohsiung</td><td>Local train about 40 minutes / express train about 30 minutes.</td></tr>
+      <tr><td class="time">10:00</td><td class="place">Former British Consulate at Takao · Hamasen</td><td>Built 1879. Hamasen was the most modern port settlement of the colonial era.</td></tr>
+      <tr class="highlight"><td class="time">12:30</td><td class="place"><span class="chapter-tag">Ch. 7</span>Hamasen — wahoo curry</td><td><strong>Curry</strong> — at an old shop in Hamasen / Yancheng District, try Taiwanese-style wahoo curry. The point: curry is "imported spice + local sea fish," exactly the metaphor for Wang Chien-ho herself.</td></tr>
+      <tr><td class="time">14:30</td><td class="place">Cijin ferry · Cijin Old Street</td><td>A taste of port-town life.</td></tr>
+      <tr><td class="time">16:30</td><td class="place">Pier-2 Art Center</td><td>An old-warehouse culture district — unwind here.</td></tr>
+      <tr><td class="time">18:00</td><td class="place">Getting ready for dinner in Yancheng</td><td>—</td></tr>
+      <tr class="highlight"><td class="time">19:30</td><td class="place"><span class="chapter-tag">Ch. 8</span>Pork sukiyaki dinner</td><td><strong>Sukiyaki</strong> — an old Japanese-style shop with Shōwa-era atmosphere. <em>Order pork, not beef</em> (in the novel, out of respect for the Taiwanese custom of not eating beef). Have a real conversation with your companion — this is the deepest meal the two characters ever share.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="quote-card">
+    <div class="quote-card-label">TODAY'S LINE</div>
+    <p class="quote-card-body">The sukiyaki broth thickened as it cooked.
+I said, "Why don't you come back to Japan with me."
+She didn't look up. She said, "Miss Aoyama, your kindness treats me as an extension of yourself."
+— The broth kept cooking, the meat kept cooking. Between us, no one spoke again."</p>
+  </div>
+</section>
+
+<!-- ========== DAY 7 ========== -->
+<section class="day-section" id="day7">
+  <div class="day-header">
+    <div class="day-number">VII</div>
+    <div class="day-header-meta">
+      <div class="day-act">FINALE</div>
+      <h2 class="day-title">Reconciliation</h2>
+      <div class="day-route">Kaohsiung → Taichung</div>
+      <div class="day-emotion">Back to the beginning. A dish never made, and the same bowl of shaved ice as in 1938</div>
+    </div>
+  </div>
+
+  <div class="day-chapters">Corresponding chapters　<strong>Ch. 10 "Dāo Noodles" (spoken of, never made), Ch. 12 "Honey Bean Shaved Ice"</strong></div>
+
+  <div class="director-note">
+    <div class="director-note-label">DIRECTOR'S NOTE</div>
+    <p class="director-note-body">This journey ends where it began — in Taichung, Chihiro Aoyama's place of residence and the true narrative origin of the novel. The novel's final dish, honey bean shaved ice, is what Aoyama writes years later, looking back on this friendship. Today we sit at Xin Fa Ting — founded in 1938, the same year the novel is set — and eat that very same bowl of shaved ice. At lunch, say one line to your companion: "That dāo noodle — we never did make it." That is how reconciliation works: admitting some things were never finished, while still honoring that we walked the whole way side by side.</p>
+  </div>
+
+  <table class="schedule-table">
+    <thead><tr><th>Time</th><th>Scene</th><th>Details</th></tr></thead>
+    <tbody>
+      <tr><td class="time">08:30</td><td class="place">Kaohsiung Zuoying HSR → Taichung</td><td>About 45 minutes.</td></tr>
+      <tr><td class="time">10:00</td><td class="place">Shen Ji New Village / Calligraphy Greenway</td><td>A gentle walk after arrival.</td></tr>
+      <tr class="highlight"><td class="time">12:00</td><td class="place"><span class="chapter-tag">Ch. 10</span>Lunch — "the dāo noodle we never made"</td><td><strong>Dāo noodles (not ordered)</strong> — choose a Quanzhou-style or old Taiwanese restaurant. When the menu arrives, look at the "dāo noodle" item and tell your companion: "This one, we won't order." — the most important ritual of the whole journey.</td></tr>
+      <tr><td class="time">14:00</td><td class="place">Taichung Literature Museum, revisited</td><td>Same place as Day 2 — but seen now with different eyes.</td></tr>
+      <tr><td class="time">15:30</td><td class="place">A walk along the Green and Liu Rivers</td><td>Walking slowly toward the ending.</td></tr>
+      <tr class="highlight"><td class="time">16:30</td><td class="place"><span class="chapter-tag">Ch. 12</span>Xin Fa Ting — honey bean shaved ice</td><td><strong>Honey bean shaved ice</strong> — at Xin Fa Ting on Yizhong Street (founded in 1938, the same year as the novel's setting). This is the very bowl Chihiro Aoyama ate last, before leaving Taiwan in 1939.</td></tr>
+      <tr><td class="time">18:30</td><td class="place">Journey's end — Taichung Station</td><td>Take the train home. Or stay one more night.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="quote-card">
+    <div class="quote-card-label">FINAL LINE</div>
+    <p class="quote-card-body">In the end, I never brought her back to Japan with me.
+In the end, I never got to taste the dāo noodle she said she would make for me.
+But every summer, cracking a watermelon seed in a Tokyo kitchen,
+remembering the sound of ice cracking in a glass of winter melon tea,
+I always know —
+I once walked the full length of the trunk line, side by side, with a woman named Wang Chien-ho.
+And that bowl of shaved ice — we finished it together."</p>
+  </div>
+</section>
+
+<!-- ========== APPENDIX ========== -->
+<section class="appendix" id="appendix">
+  <div class="section-eyebrow">APPENDIX</div>
+  <h2 class="section-title">12 Chapters, 12 Dishes — Full Index</h2>
+
+  <div class="chapter-grid">
+    <div class="chapter-card">
+      <div class="chapter-num">Chapter 1</div>
+      <div class="chapter-food">Watermelon Seeds</div>
+      <div class="chapter-meta">D2 evening · Taichung</div>
+      <div class="chapter-fn">The ritual of encounter</div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">Chapter 2</div>
+      <div class="chapter-food">Rice-Noodle Thread</div>
+      <div class="chapter-meta">D2 midday · Hsinchu</div>
+      <div class="chapter-fn">A transitional, everyday dish</div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">Chapter 3</div>
+      <div class="chapter-food">Jute-Leaf Soup</div>
+      <div class="chapter-meta">D3 morning · Taichung Second Market</div>
+      <div class="chapter-fn">Origins revealed</div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">Chapter 4</div>
+      <div class="chapter-food">Sashimi</div>
+      <div class="chapter-meta">D1 afternoon · Keelung</div>
+      <div class="chapter-fn">The colonial gaze</div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">Chapter 5</div>
+      <div class="chapter-food">Minced Pork</div>
+      <div class="chapter-meta">D5 midday · Tainan</div>
+      <div class="chapter-fn">An icon of the local</div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">Chapter 6</div>
+      <div class="chapter-food">Winter Melon Tea</div>
+      <div class="chapter-meta">D5 evening · Tainan</div>
+      <div class="chapter-fn">A sweet memory</div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">Chapter 7</div>
+      <div class="chapter-food">Curry</div>
+      <div class="chapter-meta">D6 midday · Kaohsiung Hamasen</div>
+      <div class="chapter-fn">A worldly outlook</div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">Chapter 8</div>
+      <div class="chapter-food">Sukiyaki</div>
+      <div class="chapter-meta">D6 night · Kaohsiung</div>
+      <div class="chapter-fn">Peak intimacy, then rupture</div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">Chapter 9</div>
+      <div class="chapter-food">Leftover Banquet Soup</div>
+      <div class="chapter-meta">D4 night · Chiayi</div>
+      <div class="chapter-fn">A ritual of merging</div>
+    </div>
+    <div class="chapter-card dropped">
+      <div class="chapter-num">Chapter 10</div>
+      <div class="chapter-food">Dāo Noodles</div>
+      <div class="chapter-meta">D7 midday · Taichung (not ordered)</div>
+      <div class="chapter-fn">An unfinished promise</div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">Chapter 11</div>
+      <div class="chapter-food">Salted Sponge Cake</div>
+      <div class="chapter-meta">D3 afternoon · Fengyuan, Xuehuazhai</div>
+      <div class="chapter-fn">Awareness of arrogance</div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">Chapter 12</div>
+      <div class="chapter-food">Honey Bean Shaved Ice</div>
+      <div class="chapter-meta">D7 evening · Taichung, Xin Fa Ting</div>
+      <div class="chapter-fn">Reconciliation and closure</div>
+    </div>
+  </div>
+
+  <div class="tips">
+    <h3>Three Suggestions for the Traveler</h3>
+    <ol>
+      <li><strong>Eat slowly.</strong> The pace of this journey is the pace of 1938, not of 2026. Every bite should be worth remembering.</li>
+      <li><strong>Build roles with your companion.</strong> Take turns playing Chihiro Aoyama and Wang Chien-ho — the one who gazes, and the one who is gazed upon. Switching roles will change how each dish tastes, in dramatic ways.</li>
+      <li><strong>Carry a copy of Taiwan Travelogue with you.</strong> Read one chapter each morning on the train and one each night before sleep, so the book and your body travel the trunk line together.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <h3>About This Itinerary</h3>
+  <p>This itinerary is designed around Yang Shuang-zi's novel <em>Taiwan Travelogue</em> (2020, Spring Hill Publishing).<br>
+  The novel won the 2024 US National Book Award for Translated Literature, the 2024 Japan Translation Award, and was longlisted for the 2026 International Booker Prize.</p>
+  <p>All quotations are director's-cut creations, not excerpts from the novel. Please confirm business hours and seasonal availability before traveling.</p>
+  <div class="sources">— A Director's Cut by Claude × Topology Travel —</div>
+</footer>
+
+</body>
+</html>
